@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BEADYBADOOBEE.ContactPage"
+             BackgroundColor="Pink"
+             Title="ContactPage">
+
+    <VerticalStackLayout                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Padding="20">
+
+        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto" Padding="2">
+
+
+            <HorizontalStackLayout Grid.Column="0" Spacing="{OnIdiom Phone=-10, Tablet=15, Desktop=0}" VerticalOptions="Center" >
+                <Image Source="logo.png" HeightRequest="70" Grid.Column="1"  />
+                <Label Text=""  WidthRequest="{OnIdiom Phone=10, Tablet=500, Desktop=1030}"/>
+
+
+                <Grid>
+                    <Image Source="carttt.png" 
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           VerticalOptions="Center"
+                           HorizontalOptions="End">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCartClicked"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+
+                    <Label x:Name="CartCounter"
+                            Text="0"
+                            BackgroundColor="Red"
+                            TextColor="White"
+                            FontSize="12"
+                            HorizontalOptions="End"
+                            VerticalOptions="Start"
+                            WidthRequest="20"
+                            HeightRequest="20"
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"
+                            Margin="-10, -5, 0, 0"
+                            IsVisible="False" />
+                </Grid>
+                <Button Text="Home"
+                        BackgroundColor="Transparent"
+                        TextColor="DeepPink"
+                        FontAttributes="Bold"
+                        Clicked="OnHomeClicked"/>
+
+                <Button Text="Shop"
+                        BackgroundColor="Transparent"
+                        TextColor="DeepPink"
+                        FontAttributes="Bold"
+                        Clicked="OnShopClicked"/>
+
+
+                <Button Text="Feedback"
+                        BackgroundColor="Transparent"
+                        TextColor="DeepPink"
+                        FontAttributes="Bold"
+                        Clicked="OnFeedbackClicked"/>
+
+
+                <Button Text="Contact"
+                        BackgroundColor="Transparent"
+                        TextColor="DeepPink"
+                        FontAttributes="Bold"
+                        Clicked="OnContactClicked"/>
+
+
+            </HorizontalStackLayout>
+
+        </Grid>
+
+       
+        <!-- line 2 -->
+        <BoxView HeightRequest="1" Color="Black" HorizontalOptions="FillAndExpand" Margin="0,-7,0,10"/>
+
+        <Label Text="Broken Beady Accessories?" 
+               FontSize="{OnIdiom Phone=45, Tablet=500, Desktop=50}" 
+            
+               TextColor="#B03052" 
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+
+        <Label Text="It's okay! Beadybadoobee is now offering free repairs for your beady accessories! However, if there are a lot of beads to fill, please add P10 for materials. Still, the labor is free." 
+               FontSize="{OnIdiom Phone=16, Tablet=500, Desktop=20}" 
+               TextColor="DarkRed" 
+               FontAttributes="Bold"
+               HorizontalTextAlignment="Justify" 
+               Margin="10" />
+
+
+        <Label Text="Please read the instructions for us to repair your beady goods: DM us on our page. Present your receipt or order confirmation as validation.
+Send us a picture of your broken beady goods."
+               
+               FontSize="{OnIdiom Phone=16, Tablet=500, Desktop=20}" 
+               TextColor="DarkRed" 
+               FontAttributes="Bold"
+               HorizontalTextAlignment="Justify" 
+               Margin="10"/>
+
+
+        <Label Text="Tap here to fill out the form"
+       TextColor="Blue"
+       TextDecorations="Underline"
+               FontSize="{OnIdiom Phone=25, Desktop=35}"
+               HorizontalOptions="Center">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnLabelTapped" />
+            </Label.GestureRecognizers>
+        </Label>
+
+        <Button Text="Facebook"
+                BackgroundColor="#E1306C"
+                TextColor="White"
+                CornerRadius="10"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                Margin="{OnIdiom Phone='0,20,-0,0', Tablet=500, Desktop='0,10,0,0'}"
+                WidthRequest="{OnIdiom Phone=90, Tablet=500, Desktop=150}"
+                Clicked="OnFacebookClicked"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

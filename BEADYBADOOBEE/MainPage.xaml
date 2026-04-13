@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             BackgroundColor="Pink"
+             x:Class="BEADYBADOOBEE.MainPage"
+             Shell.NavBarIsVisible="False"
+             Title="Login">
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{OnIdiom Phone=20, Tablet=50, Desktop=20}" Spacing="25" VerticalOptions="StartAndExpand">
+         
+            <Image Source="logo.png" 
+                   Aspect="Fill" 
+                   HorizontalOptions="Center"
+                   HeightRequest="{OnIdiom Phone=350, Tablet=50, Desktop=475}"
+                   Margin="{OnIdiom Phone='0, 0, 0, 0', Tablet=50, Desktop='0, -30, 0, 0'}"
+                   WidthRequest="{OnIdiom Phone=400, Tablet=50, Desktop=500}"/>
+
+
+         
+            <Frame BackgroundColor="White" CornerRadius="25" Padding="10" HasShadow="False" BorderColor="Transparent" WidthRequest="{OnIdiom Phone=300, Tablet=50, Desktop=500}">
+                <HorizontalStackLayout Spacing="10">
+                    <Image Source="user.png"  HeightRequest="20" WidthRequest="20" VerticalOptions="Center"/>
+                    <Entry x:Name="NameEntry" Placeholder="Name" TextColor="Black"/>
+                </HorizontalStackLayout>
+            </Frame>
+         
+            <Frame BackgroundColor="White" CornerRadius="25" Padding="10" HasShadow="False" BorderColor="Transparent" Margin="0, 0, 0, 0" WidthRequest="{OnIdiom Phone=300, Tablet=50, Desktop=500}">
+                <HorizontalStackLayout Spacing="10">
+                    <Image Source="padlock.png" HeightRequest="20" WidthRequest="20" VerticalOptions="Center"/>
+                    <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" TextColor="Black"/>
+                </HorizontalStackLayout>
+            </Frame>
+           <Label Text="Forgot Password?" TextColor="Blue" FontSize="14" HorizontalOptions="Center" Padding="5" Margin="0, -25, 0, 0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ForgotPasswordCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+
+
+           
+            <Button Text="Login"
+                    BackgroundColor="#FF1493"
+                    Margin="0, -20, 0, 0"
+                    TextColor="White"
+                    CornerRadius="25"
+                    FontSize="18"
+                    HeightRequest="{OnIdiom Phone=45, Tablet=50, Desktop=50}"
+                    WidthRequest="{OnIdiom Phone=100, Tablet=50, Desktop=250}"
+                    Clicked="OnLoginClicked"/>
+
+
+
+            <!-- Sign Up Section -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="3" Margin="0, -19, 0, 0">
+                <Label Text="Don't have an account?" TextColor="Black" FontSize="14"/>
+                <Label Text=" Sign Up" TextColor="Blue" FontSize="14" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SignUpCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+
+</ContentPage>

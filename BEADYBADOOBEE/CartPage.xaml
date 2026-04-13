@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BEADYBADOOBEE.CartPage"
+             Title="CartPage"
+             BackgroundColor="Pink">
+    <StackLayout Padding="20">
+
+        <Label Text="Shopping Bag" 
+              FontSize="{OnIdiom Phone=75, Tablet=500, Desktop=120}"
+               FontFamily="AlexBrushRegular" 
+               TextColor="DarkRed"
+               HorizontalOptions="Center"/>
+
+        <Label x:Name="WelcomeLabel"
+               TextColor="DeepPink"
+               FontSize="18"
+               FontAttributes="Bold"
+               Margin="10,10,10,0" />
+
+      
+
+        <CollectionView ItemsSource="{Binding CartItems}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Orientation="Horizontal" Padding="10">
+
+                        <Image Source="{Binding Image}" WidthRequest="100" HeightRequest="100"/>
+
+                        <StackLayout Padding="10">
+                            <Label Text="{Binding Name}" FontSize="20"  TextColor="DarkRed"/>
+                            <Label Text="{Binding Price, StringFormat='₱{0:F2}'}" FontSize="16" TextColor="DarkRed"/>
+                            <Label Text="{Binding Quantity, StringFormat='Quantity: {0}'}" FontSize="16" TextColor="DarkRed"/>
+                        </StackLayout>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Text="{Binding TotalAmount, StringFormat='Total Amount: ₱{0:F2}'}"
+        FontSize="25"
+        FontFamily="Bold"
+        HorizontalOptions="Center"
+        TextColor="DarkRed" />
+
+        <Button Text="CHECK OUT"
+        BackgroundColor="DarkRed"
+        TextColor="White"
+        HeightRequest="50"
+        WidthRequest="150"
+        HorizontalOptions="Center"
+        Clicked="OnCheckoutClicked"/>
+      
+    </StackLayout>
+    
+</ContentPage>

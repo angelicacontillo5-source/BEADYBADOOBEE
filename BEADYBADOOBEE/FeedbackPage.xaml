@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BEADYBADOOBEE.FeedbackPage"
+             BackgroundColor="Pink"
+             Title="FeedbackPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+    Padding="20">
+
+
+            <Grid ColumnDefinitions="*, Auto"
+          RowDefinitions="Auto" Padding="2">
+
+
+                <HorizontalStackLayout
+            Grid.Column="0"
+             Spacing="{OnIdiom Phone=-10, Tablet=15, Desktop=0}" 
+            VerticalOptions="Center" >
+                    <Image Source="logo.png" HeightRequest="70" Grid.Column="1"  />
+                    <Label Text=""  WidthRequest="{OnIdiom Phone=10, Tablet=500, Desktop=1030}"/>
+
+
+                    <Grid>
+                        <Image Source="carttt.png" 
+               HeightRequest="40"
+               WidthRequest="40"
+               VerticalOptions="Center"
+               HorizontalOptions="End">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCartClicked"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                        <Label x:Name="CartCounter"
+               Text="0"
+               BackgroundColor="Red"
+               TextColor="White"
+               FontSize="12"
+               HorizontalOptions="End"
+               VerticalOptions="Start"
+               WidthRequest="20"
+               HeightRequest="20"
+               HorizontalTextAlignment="Center"
+               VerticalTextAlignment="Center"
+               Margin="-10, -5, 0, 0"
+               IsVisible="False"
+              />
+                    </Grid>
+
+
+                    <Button Text="Home"
+                    BackgroundColor="Transparent"
+                    TextColor="DeepPink"
+                    FontAttributes="Bold"
+                    Clicked="OnHomeClicked"/>
+
+                    <Button Text="Shop"
+                    BackgroundColor="Transparent"
+                    TextColor="DeepPink"
+                    FontAttributes="Bold"
+                    Clicked="OnShopClicked"/>
+
+
+                    <Button Text="Feedback"
+                    BackgroundColor="Transparent"
+                    TextColor="DeepPink"
+                    FontAttributes="Bold"
+                    Clicked="OnFeedbackClicked"/>
+
+
+                    <Button Text="Contact"
+                    BackgroundColor="Transparent"
+                    TextColor="DeepPink"
+                    FontAttributes="Bold"
+                    Clicked="OnContactClicked"/>
+
+
+                </HorizontalStackLayout>
+
+            </Grid>
+
+          
+            <!-- line 2 -->
+            <BoxView HeightRequest="1"
+                     Color="Black"
+                     HorizontalOptions="FillAndExpand"
+                     Margin="0,-7,0,10"/>
+
+
+            <Label Text="#PABEADNAMAN"
+                   FontSize="20"
+                   HorizontalOptions="Center"
+                   TextColor="#B03052"/>
+            <Label Text="Feedbacks"
+                   FontSize="50"
+                   FontAttributes="Italic"
+                   HorizontalOptions="Center"
+                   TextColor="#B03052"/>
+
+            <CarouselView ItemsSource="{Binding FeedbackImages}" HeightRequest="500">
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+                        <Image Source="{Binding}" Aspect="AspectFit" WidthRequest="500" HeightRequest="500"/>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+
+
+            <!-- Footer natin 2-->
+            <StackLayout BackgroundColor="#FFD1DC" Padding="15" Margin="{OnIdiom Phone='0,120,0,0', Tablet=500, Desktop='0,30,0,0'}"
+                         VerticalOptions="End"
+                         HorizontalOptions="FillAndExpand"
+                         Spacing="5">
+
+                <Label Text="© 2025 Beady Badoobe"
+                       FontSize="14"
+                       HorizontalOptions="Center"
+                       TextColor="#921A40" />
+
+                <Label Text="Handcrafted with love 💕"
+                       FontSize="12"
+                       HorizontalOptions="Center"
+                        TextColor="#921A40" />
+
+                <Label Text="Follow us on Instagram: @beadybadoobe"
+                       FontSize="12"
+                       HorizontalOptions="Center"
+                       TextColor="#921A40" />
+
+            </StackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

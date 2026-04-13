@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BEADYBADOOBEE.ShopPage"
+             BackgroundColor="Pink"
+             Title="ShopPage">
+
+
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="page.jpg"
+                WidthRequest="{OnIdiom Phone=320, Tablet=Center, Desktop=1490}"
+                HeightRequest="{OnIdiom Phone=500, Tablet=Center, Desktop=450}"
+               Aspect="AspectFill"
+               Opacity=".5" 
+               IsEnabled="False" />
+       
+        <!-- disables interaction -->
+            <ScrollView>
+        <VerticalStackLayout
+
+
+     Padding="20">
+
+        <Grid ColumnDefinitions="*, Auto"
+RowDefinitions="Auto" Padding="2">
+
+
+            <HorizontalStackLayout
+  Grid.Column="0"
+   Spacing="{OnIdiom Phone=-10, Tablet=15, Desktop=0}" 
+  VerticalOptions="Center" 
+                >
+                <Image Source="logo.png" HeightRequest="70" Grid.Column="1"  />
+                <Label Text="" WidthRequest="{OnIdiom Phone=10, Tablet=500, Desktop=1030}"/>
+
+
+                <Grid>
+                    <Image Source="carttt.png" 
+     HeightRequest="40"
+     WidthRequest="40"
+     VerticalOptions="Center"
+     HorizontalOptions="End">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCartClicked"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+
+                    <Label x:Name="CartCounter"
+     Text="0"
+     BackgroundColor="Red"
+     TextColor="White"
+     FontSize="12"
+     HorizontalOptions="End"
+     VerticalOptions="Start"
+     WidthRequest="20"
+     HeightRequest="20"
+     HorizontalTextAlignment="Center"
+     VerticalTextAlignment="Center"
+     Margin="-10, -5, 0, 0"
+     IsVisible="False"
+    />
+                </Grid>
+
+                <Button Text="Home"
+              BackgroundColor="Transparent"
+              TextColor="DeepPink"
+              FontAttributes="Bold"
+              Clicked="OnHomeClicked"/>
+
+                <Button Text="Shop"
+              BackgroundColor="Transparent"
+              TextColor="DeepPink"
+              FontAttributes="Bold"
+              Clicked="OnShopClicked"/>
+
+
+                <Button Text="Feedback"
+              BackgroundColor="Transparent"
+              TextColor="DeepPink"
+              FontAttributes="Bold"
+              Clicked="OnFeedbackClicked"/>
+
+
+                <Button Text="Contact"
+              BackgroundColor="Transparent"
+              TextColor="DeepPink"
+              FontAttributes="Bold"
+              Clicked="OnContactClicked"/>
+
+
+            </HorizontalStackLayout>
+
+        </Grid>
+
+  
+    <!-- line 2 -->
+    <BoxView HeightRequest="1"
+         Color="Black"
+         HorizontalOptions="FillAndExpand"
+         Margin="0,-7,0,10"/>
+
+
+    <StackLayout Padding="8"
+                    >
+              
+
+                <StackLayout Orientation="{OnIdiom Phone=Vertical, Tablet=Horizontal, Desktop=Horizontal}" 
+                             Spacing="{OnIdiom Phone=20, Tablet=175, Desktop=175}" 
+                             HorizontalOptions="Center" 
+                              Margin="{OnIdiom Phone=0, Tablet=20, Desktop=120}" VerticalOptions="Center">
+
+                <Border BackgroundColor="#e580c0" Padding="10"  HeightRequest="{OnIdiom Phone=160, Tablet=230, Desktop=250}"
+                                                                   WidthRequest="{OnIdiom Phone=160, Tablet=230, Desktop=230}" >
+                    <StackLayout>
+
+                        <ImageButton Source="bracelett.jpg"  
+                                            HeightRequest="{OnIdiom Phone=120, Tablet=200, Desktop=200}" 
+                                           
+                                            Clicked="OnBraceletClicked" />
+
+                        <Label Text="BRACELET"
+                                   HorizontalOptions="Center" 
+                                   FontAttributes="Bold" FontSize="{OnIdiom Phone=14, Tablet=20, Desktop=20}" 
+                                   TextColor="White"/>
+                    </StackLayout>
+                </Border>
+
+
+                <Border BackgroundColor="#d98cba" Padding="10" HeightRequest="{OnIdiom Phone=160, Tablet=230, Desktop=250}"
+                                                                   WidthRequest="{OnIdiom Phone=160, Tablet=230, Desktop=230}" >
+                    <StackLayout>
+
+                        <ImageButton Source="necklacee.jpg" 
+                                             HeightRequest="{OnIdiom Phone=120, Tablet=200, Desktop=200}" 
+                                             WidthRequest="{OnIdiom Phone=130, Tablet=200, Desktop=200}"
+                                           
+                                             Clicked="OnNecklaceClicked"/>
+
+                        <Label Text="NECKLACE" HorizontalOptions="Center" FontAttributes="Bold" FontSize="{OnIdiom Phone=14, Tablet=20, Desktop=20}" TextColor="White"/>
+                    </StackLayout>
+                </Border>
+
+
+                <Border BackgroundColor="#d98cba" Padding="10" HeightRequest="{OnIdiom Phone=160, Tablet=230, Desktop=250}"
+                                                                   WidthRequest="{OnIdiom Phone=160, Tablet=230, Desktop=230}" >
+                    <StackLayout>
+
+                        <ImageButton Source="phonecharmm.jpg" 
+                                         HeightRequest="{OnIdiom Phone=120, Tablet=200, Desktop=200}"  
+                                         Clicked="OnPhoneCharmClicked"/>
+
+                        <Label Text="PHONECHARMS" 
+                                   HorizontalOptions="Center" 
+                                   FontAttributes="Bold" 
+                                   FontSize="{OnIdiom Phone=14, Tablet=20, Desktop=20}" TextColor="White"/>
+
+
+
+                    </StackLayout>
+               
+                </Border>
+            </StackLayout>
+        </StackLayout>
+        <!-- Footer natin 2-->
+        <StackLayout BackgroundColor="#FFD1DC"
+  Padding="15"
+  Margin="{OnIdiom Phone='0,120,0,0', Tablet=500, Desktop='0,130,0,0'}"
+  VerticalOptions="End"
+  HorizontalOptions="FillAndExpand"
+  Spacing="5"
+  >
+
+            <Label Text="© 2025 Beady Badoobe"
+FontSize="14"
+HorizontalOptions="Center"
+TextColor="#921A40" />
+
+            <Label Text="Handcrafted with love 💕"
+FontSize="12"
+HorizontalOptions="Center"
+TextColor="#921A40" />
+
+            <Label Text="Follow us on Instagram: @beadybadoobe"
+FontSize="12"
+HorizontalOptions="Center"
+TextColor="#921A40" />
+
+        </StackLayout>
+    </VerticalStackLayout>
+    </ScrollView>
+    </Grid>
+</ContentPage>
